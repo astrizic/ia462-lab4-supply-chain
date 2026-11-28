@@ -43,13 +43,14 @@ jobs:
       - run: docker load -i image.tar
       - name: Trivy scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.28.0
+        env:
+          TRIVY_SKIP_VERSION_CHECK: true
         with:
           image-ref: ia462-lab4:${{ github.sha }}
           exit-code: '1'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
           output: trivy-results.txt
-          trivy-args: '--skip-version-check'
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
