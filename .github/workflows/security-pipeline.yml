@@ -49,6 +49,7 @@ jobs:
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
           output: trivy-results.txt
+          trivy-args: '--skip-version-check'
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
